@@ -1,22 +1,22 @@
 [
     {
         "id": 1,
-        "name": "Café con leche",
-        "description": "Café caliente acompañado de leche",
+        "nombre": "Café con leche",
+        "descripcion": "Café caliente acompañado de leche",
         "precio": 5000,
         "categoria": "Bebidas"
     },
     {
         "id": 2,
-        "name": "Empana de carne",
-        "description": "Empanada rellena de carne",
+        "nombre": "Empana de carne",
+        "descripcion": "Empanada rellena de carne",
         "precio": 6000,
         "categoria": "Comidas"
     },
     {
         "id": 3,
-        "name": "Alfajor",
-        "description": "Alfajor relleno de dulce de leche",
+        "nombre": "Alfajor",
+        "descripcion": "Alfajor relleno de dulce de leche",
         "precio": 5000,
         "categoria": "Postres"
     }
