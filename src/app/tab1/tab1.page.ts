@@ -1,5 +1,5 @@
 import { Component, OnInit, signal, computed } from '@angular/core';
-import { IonHeader, IonSelect, IonSelectOption, IonToggle, IonToolbar, IonTitle, IonContent, IonSpinner, IonSegment, IonSegmentButton, IonLabel, IonButton, IonButtons, ToastController, IonSearchbar, IonModal } from '@ionic/angular';
+import { IonHeader, IonSelect, IonSelectOption, IonToggle, IonToolbar, IonTitle, IonContent, IonSpinner, IonSegment, IonSegmentButton, IonButton, IonButtons, ToastController, IonSearchbar, IonModal } from '@ionic/angular';
 import { Menu } from '../services/menu';
 import { Producto } from '../models/producto';
 import { Pedido } from '../services/pedido';
@@ -12,7 +12,7 @@ import { checkmarkCircleOutline } from 'ionicons/icons';
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
-  imports: [IonHeader, IonToolbar, IonSelect, IonSelectOption, IonToggle, IonTitle, IonContent, IonSpinner, IonSegment, IonSegmentButton, IonLabel, IonButton, IonSearchbar, GuaraniesPipe, IonModal, ProductoCardComponent, IonButtons],
+  imports: [IonHeader, IonToolbar, IonSelect, IonSelectOption, IonToggle, IonTitle, IonContent, IonSpinner, IonSegment, IonSegmentButton, IonButton, IonSearchbar, GuaraniesPipe, IonModal, ProductoCardComponent, IonButtons],
 })
 export class Tab1Page implements OnInit {
   productos = signal<Producto[]>([]);
