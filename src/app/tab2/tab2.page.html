@@ -31,6 +31,8 @@
     <p>Productos: {{ pedidoService.cantidadTotal()}}</p>
     <h2>Total: Gs. {{ pedidoService.total() }}</h2>
 
+    <ion-button expand="block" (click)="confirmarPedido()">Confirmar Pedido</ion-button>
+
     <ion-button expand="block" color="danger" (click)="pedidoService.vaciarPedido()">
       Vaciar Pedido
     </ion-button>
