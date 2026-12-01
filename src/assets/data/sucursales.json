@@ -1,0 +1,23 @@
+[
+    {
+        "id":1,
+        "nombre":"Campus Café Central",
+        "ciudad":"Asunción",
+        "direccion":"Avda. España 1234",
+        "horario":"08:00 - 22:00"
+    },
+    {
+        "id":2,
+        "nombre":"Campus Café San Lorenzo",
+        "ciudad":"San Lorenzo",
+        "direccion":"Avda. Mariscal López 5678",
+        "horario":"07:00 - 19:00"
+    },
+    {
+        "id":3,
+        "nombre":"Campus Café Capiatá",
+        "ciudad":"Capiatá",
+        "direccion":"Ruta PY02 Km 15",
+        "horario":"08:00 - 18:00"
+    }
+]

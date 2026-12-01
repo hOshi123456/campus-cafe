@@ -5,11 +5,30 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <h2>Ubicación de nuestras sucursales</h2>
-  <p>Estamos ubicados en los siguientes lugares:</p>
-  <ul>
-    <li>Sucursal 1: Av. Siempre Viva 123, Ciudad</li>
-    <li>Sucursal 2: Calle Falsa 456, Ciudad</li>
-    <li>Sucursal 3: Plaza Central, Ciudad</li>
-  </ul>  
+  <h2>Nuestras sucursales</h2>
+  <p>Conocé nuestras ubicaciones y horarios de atención:</p>
+  @if(cargando()){
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando sucursales...</p>
+  }  
+  @else if (error()){
+    <p>{{ error() }}</p>
+  }
+  @else{
+    <ion-accordion-group>
+      @for (sucursal of sucursales(); track sucursal.id){
+        <ion-accordion [value]="sucursal.id.toString()">
+          <ion-item slot="header">
+            <ion-label>{{ sucursal.nombre }}</ion-label>
+          </ion-item>
+
+          <div class="ion-padding" slot="content">
+            <p>Ciudad: {{ sucursal.ciudad }}</p>
+            <p>Dirección: {{ sucursal.direccion }}</p>
+            <p>Horario de atención: {{ sucursal.horario }}</p>
+          </div>
+        </ion-accordion>
+      }
+    </ion-accordion-group>
+  }
 </ion-content>
