@@ -5,4 +5,6 @@ export interface Producto {
   precio: number;
   categoria: string;
   imagen: string;
+  disponible: boolean;
+  destacado: boolean;
 }

@@ -27,6 +27,7 @@
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #e9dfd1;
+  position:relative;
 }
 
 .imagen-producto img {
@@ -111,4 +112,28 @@ ion-card-content {
 .bienvenida p {
   font-size: 14px;
   margin: 0;
+}
+.etiqueta {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.destacado {
+  background: #f1e7da;
+  color: #6f4e37;
+}
+
+.agotado {
+  background: #a04439;
+  color: #ffffff;
+}
+
+.boton-agregar[disabled] {
+  opacity: 0.45;
 }

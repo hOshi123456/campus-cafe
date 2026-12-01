@@ -1,15 +1,25 @@
 <ion-card class="producto-card">
     <div class="imagen-producto">
         <img [src]="producto().imagen" [alt]="producto().nombre" loading="lazy">
+        @if (!producto().disponible) {
+        <span class="etiqueta agotado">
+            Agotado
+        </span>
+        } @else if (producto().destacado) {
+        <span class="etiqueta destacado">
+            Destacado
+        </span>
+        }
     </div>
     <ion-card-content>
         <span class="categoria"> {{producto().categoria}}</span>
         <h2 class="nombre">{{producto().nombre}}</h2>
         <div class="fila-precio">
             <p class="precio">{{producto().precio|guaranies}}</p>
-            <ion-button class="boton-agregar" [attr.aria-label]="'Agregar '+ producto().nombre"
+            <ion-button class="boton-agregar" [disabled]="!producto().disponible" [attr.aria-label]="'Agregar '+ producto().nombre"
                 (click)="agregar.emit(producto())">+</ion-button>
         </div>
-        <ion-button class="boton-detalle" expand="block" fill="clear" (click)="detalle.emit(producto())">Ver detalles</ion-button>
+        <ion-button class="boton-detalle" expand="block" fill="clear" (click)="detalle.emit(producto())">Ver
+            detalles</ion-button>
     </ion-card-content>
 </ion-card>

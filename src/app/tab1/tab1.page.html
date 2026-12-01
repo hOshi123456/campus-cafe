@@ -20,6 +20,26 @@
         <ion-segment-button value="Comidas">Comidas</ion-segment-button>
         <ion-segment-button value="Postres">Postres</ion-segment-button>
       </ion-segment>
+      <div class="filtros-avanzados">
+        <ion-select label="Ordenar por" label-placement="stacked" interface="popover" [value]="ordenSeleccionado()"
+          (ionChange)="cambiarOrden($event.detail.value)">
+          <ion-select-option value="destacados">
+            Destacados
+          </ion-select-option>
+          <ion-select-option value="menor">
+            Menor precio
+          </ion-select-option>
+          <ion-select-option value="mayor">
+            Mayor precio
+          </ion-select-option>
+          <ion-select-option value="nombre">
+            Nombre A-Z
+          </ion-select-option>
+        </ion-select>
+        <ion-toggle [checked]="soloDisponibles()" (ionChange)="cambiarDisponibilidad($event.detail.checked)">
+          Solo disponibles
+        </ion-toggle>
+      </div>
     </section>
     @if(cargando()){
     <div class="estado">
@@ -45,7 +65,7 @@
         <h3>No encontramos productos</h3>
         <p>Probá con otra búsqueda o categoria.</p>
 
-        <ion-button fill="outline" (click)="buscarProducto(''); cambiarCategoria('Todas')">Limpiar filtros</ion-button>
+        <ion-button fill="outline" (click)="limpiarFiltros()">Limpiar filtros</ion-button>
       </div>
       }
     </div>
@@ -100,7 +120,13 @@
             </strong>
           </div>
         </div>
-        <ion-button class="confirmar-detalle" expand="block" (click)="agregarDesdeDetalle()">
+        @if (!producto.disponible) {
+        <p class="aviso-agotado">
+          Este producto no está disponible actualmente.
+        </p>
+        }
+        <ion-button class="confirmar-detalle" expand="block" [disabled]="!producto.disponible"
+          (click)="agregarDesdeDetalle()">
           Agregar al pedido
         </ion-button>
       </div>

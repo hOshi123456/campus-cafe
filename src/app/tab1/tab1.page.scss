@@ -243,3 +243,35 @@ ion-modal {
   font-weight: 600;
   text-transform: none;
 }
+
+.aviso-agotado {
+  background: #f6e2de;
+  color: #a04439;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.filtros-avanzados {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.filtros-avanzados ion-select {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 8px 14px;
+  min-width: 150px;
+  font-size: 13px;
+  flex: 1;
+}
+
+.filtros-avanzados ion-toggle {
+  font-size: 13px;
+  --handle-background: #ffffff;
+  --track-background-checked: #6f4e37;
+}
