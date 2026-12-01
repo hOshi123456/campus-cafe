@@ -35,3 +35,11 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 //@import '@ionic/angular/css/palettes/dark.system.css';
+
+ion-toast.toast-campus{
+    --background:#345c48;
+    --color:#ffffff;
+    --border-radius:16px;
+    --box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+    --max-width: 420px;
+}

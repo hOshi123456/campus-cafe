@@ -4,31 +4,6 @@
   padding: 16px;
 }
 
-.bienvenida {
-  background: linear-gradient(135deg, #493326, #8b6245);
-  color: #ffffff;
-  padding: 28px 20px;
-  border-radius: 20px;
-  margin-bottom: 20px;
-}
-
-.bienvenida span {
-  color: #e6cdb0;
-  font-size: 14px;
-}
-
-.bienvenida h1 {
-  font-size: 27px;
-  font-weight: 700;
-  margin: 8px 0;
-}
-
-.bienvenida p {
-  font-size: 14px;
-  margin: 0;
-  line-height: 1.5;
-}
-
 ion-searchbar {
   --background: #ffffff;
   --border-radius: 14px;
@@ -161,4 +136,110 @@ ion-segment-button.segment-button-checked{
 .bienvenida p {
   font-size: 14px;
   margin: 0;
+}
+
+ion-modal {
+  --width: 100%;
+  --max-width: 480px;
+}
+
+.detalle-contenedor {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.imagen-detalle {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 18px;
+  margin-bottom: 18px;
+}
+
+.categoria-detalle {
+  display: inline-block;
+  background: #e9dfd1;
+  color: #6f4e37;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.nombre-detalle {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 14px 0 8px;
+}
+
+.descripcion-detalle {
+  color: #78695d;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.precio-detalle {
+  font-size: 25px;
+  font-weight: bold;
+  color: #6f4e37;
+}
+
+.resumen-detalle {
+  background: #ffffff;
+  border: 1px solid #e9dfd1;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 20px 0;
+}
+
+.fila-cantidad {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.selector-cantidad {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.selector-cantidad ion-button {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  --border-radius: 12px;
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+.selector-cantidad strong {
+  min-width: 20px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.subtotal-detalle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+
+  border-top: 1px solid #eee8df;
+  margin-top: 16px;
+  padding-top: 16px;
+}
+
+.subtotal-detalle strong {
+  font-size: 22px;
+  color: #6f4e37;
+}
+
+.confirmar-detalle {
+  --border-radius: 14px;
+  --box-shadow: none;
+  min-height: 50px;
+  font-weight: 600;
+  text-transform: none;
 }

@@ -1,62 +1,114 @@
-:host{
-    display: block;
-    min-width: 0;
+.bienvenida {
+  background: linear-gradient(135deg, #493326, #8b6245);
+  color: #ffffff;
+  padding: 28px 20px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+:host {
+  display: block;
+  min-width: 0;
 }
 
-:producto-card{
-    margin: 0;
-    height: 100%;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px rgba(65, 42, 25, 0.09);
+.producto-card {
+  margin: 0;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(65, 42, 25, 0.09);
+
+  display: flex;
+  flex-direction: column;
 }
 
-.imagen-producto{
-    width: 100%;
-    aspect-ratio: 4/3;
-    overflow: hidden;
-    backgorund: #e9dfd1;
+.imagen-producto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e9dfd1;
 }
 
-.imagen-producto img{
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.imagen-producto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.imagen-producto img[hidden]{
-    display:none;
+ion-card-content {
+  padding: 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
-ion-card-content{
-    padding:12px
-}
-
-.categoria{
-    font-size: 12px;
-    color: #80634e
+.categoria {
+  align-self: flex-start;
+  background: #f1e7da;
+  color: #6f4e37;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 11px;
 }
 
 .nombre {
-    font-size: 16px;
-    font-weight: 700;
-    color: #30251e;
-    min-height: 40px;
-    margin: 6px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #30251e;
+  margin: 8px 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.fila-precio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: auto;
 }
 
 .precio {
-    font-size: 17px;
-    font-weight: bold;
-    color: var(--ion-color-primary);
-    margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+  margin: 0;
 }
 
-ion-button{
-    --border-radius: 10px;
-    font-size: 10px;
-    min-height: 40px;
-    text-transform: none;
-    margin: 4px 0;
+.boton-agregar {
+  --border-radius: 12px;
+  --padding-start: 0;
+  --padding-end: 0;
+  --box-shadow: none;
+
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.boton-detalle {
+  border-top: 1px solid #eee8df;
+  margin: 8px 0 0;
+  font-size: 13px;
+  min-height: 44px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.bienvenida h1 {
+  font-size: 27px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.bienvenida span {
+  color: #e6cdb0;
+  font-size: 14px;
+}
+
+.bienvenida p {
+  font-size: 14px;
+  margin: 0;
 }

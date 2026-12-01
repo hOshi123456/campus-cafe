@@ -11,71 +11,99 @@
       <p>Disfrutá algo rico en Campus Café.</p>
     </section>
     <section class="filtros">
-      <ion-searchbar placeholder="Buscá tu producto favorito" [value]="busqueda()" (ionInput)="buscarProducto($event.detail.value)"></ion-searchbar>
-      <ion-segment [scrollable]="true" [value]="categoriaSeleccionada()" (ionChange)="cambiarCategoria($event.detail.value)">
+      <ion-searchbar placeholder="Buscá tu producto favorito" [value]="busqueda()"
+        (ionInput)="buscarProducto($event.detail.value)"></ion-searchbar>
+      <ion-segment [scrollable]="true" [value]="categoriaSeleccionada()"
+        (ionChange)="cambiarCategoria($event.detail.value)">
         <ion-segment-button value="Todas">Todos</ion-segment-button>
         <ion-segment-button value="Bebidas">Bebidas</ion-segment-button>
         <ion-segment-button value="Comidas">Comidas</ion-segment-button>
-        <ion-segment-button value="Postres">Postres</ion-segment-button>        
+        <ion-segment-button value="Postres">Postres</ion-segment-button>
       </ion-segment>
     </section>
     @if(cargando()){
-      <div class="estado">
-        <ion-spinner name="crescent"></ion-spinner>
-        <p>Cargando productos...</p>
-      </div>
+    <div class="estado">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Cargando productos...</p>
+    </div>
     } @else if (error()){
-      <div class="estado">
-        <p>{{error()}}</p>
-        <ion-button (click)="cargarProductos()">Reintentar</ion-button>
-      </div>
+    <div class="estado">
+      <p>{{error()}}</p>
+      <ion-button (click)="cargarProductos()">Reintentar</ion-button>
+    </div>
     }@else{
-      <div class="titulo-menu">
-        <h2>Nuestro menú</h2>
-        <span>{{productosFiltrados().length}} productos</span>
-      </div>
-      <div class="productos-grid">
-        @for (producto of productosFiltrados(); track producto.id){
-          <app-producto-card [producto]="producto" (agregar)="agregarAlPedido($event)" (detalle)="abrirDetalle($event)"></app-producto-card>
-        } @empty {
-          <div class="estado sin-resultados">
-            <h3>No encontramos productos</h3>
-            <p>Probá con otra búsqueda o categoria.</p>
+    <div class="titulo-menu">
+      <h2>Nuestro menú</h2>
+      <span>{{productosFiltrados().length}} productos</span>
+    </div>
+    <div class="productos-grid">
+      @for (producto of productosFiltrados(); track producto.id){
+      <app-producto-card [producto]="producto" (agregar)="agregarAlPedido($event)"
+        (detalle)="abrirDetalle($event)"></app-producto-card>
+      } @empty {
+      <div class="estado sin-resultados">
+        <h3>No encontramos productos</h3>
+        <p>Probá con otra búsqueda o categoria.</p>
 
-            <ion-button fill="outline" (click)="buscarProducto(''); cambiarCategoria('Todas')">Limpiar filtros</ion-button>
-          </div>
-        }
+        <ion-button fill="outline" (click)="buscarProducto(''); cambiarCategoria('Todas')">Limpiar filtros</ion-button>
       </div>
+      }
+    </div>
     }
-  </main>  
+  </main>
 </ion-content>
 <ion-modal [isOpen]="detalleAbierto()" (didDismiss)="limpiarDetalle()">
   <ng-template>
     <ion-header>
       <ion-toolbar>
         <ion-title>Detalle del producto</ion-title>
+        <ion-buttons slot="end">
+          <ion-button arial-label="Cerrar detalle" (click)="cerrarDetalle()">X</ion-button>
+        </ion-buttons>
       </ion-toolbar>
     </ion-header>
     <ion-content class="ion-padding">
-      @if(productoSeleccionado(); as producto){
-        @if (producto.imagen){
-          <img #fotoDetalle class="imagen-detalle" [src]="producto.imagen" [alt]="producto.nombre" (error)="fotoDetalle.hidden = true">
-        }
-        <p class="categoria-detalle">{{producto.categoria}}</p>
-        <h1>{{producto.nombre}}</h1>
-        <p>{{producto.descripcion}}</p>
-        <h2>{{producto.precio | guaranies}}</h2>
-        <div class="selector-cantidad">
-          <ion-button fill="outline" aria-label="Disminuir cantidad" [disabled]="cantidadSeleccionada()<=1" (click)="disminuirCantidad()">-</ion-button>
-          <strong>{{cantidadSeleccionada()}}</strong>
-          <ion-button fill="outline" aria-label="Aumentar cantidad" [disabled]="cantidadSeleccionada()>=20" (click)="aumentarCantidad()">+</ion-button>
-        </div>
-        <h2>
-          Subtotal:
-          {{(producto.precio*cantidadSeleccionada())|guaranies}}
+      @if (productoSeleccionado(); as producto) {
+      <div class="detalle-contenedor">
+        <img class="imagen-detalle" [src]="producto.imagen" [alt]="producto.nombre">
+        <span class="categoria-detalle">
+          {{ producto.categoria }}
+        </span>
+        <h1 class="nombre-detalle">
+          {{ producto.nombre }}
+        </h1>
+        <p class="descripcion-detalle">
+          {{ producto.descripcion }}
+        </p>
+        <h2 class="precio-detalle">
+          {{ producto.precio | guaranies }}
         </h2>
-        <ion-button expand="block" (click)="agregarDesdeDetalle()">Agregar al pedido</ion-button>
-        <ion-button expand="block" fill="clear" (click)="cerrarDetalle()">Cerrar</ion-button>
+        <div class="resumen-detalle">
+          <div class="fila-cantidad">
+            <strong>Cantidad</strong>
+            <div class="selector-cantidad">
+              <ion-button fill="outline" aria-label="Disminuir cantidad" [disabled]="cantidadSeleccionada() <= 1"
+                (click)="disminuirCantidad()">
+                -
+              </ion-button>
+              <strong>{{ cantidadSeleccionada() }}</strong>
+              <ion-button fill="outline" aria-label="Aumentar cantidad" [disabled]="cantidadSeleccionada() >= 20"
+                (click)="aumentarCantidad()">
+                +
+              </ion-button>
+            </div>
+          </div>
+          <div class="subtotal-detalle">
+            <span>Subtotal</span>
+            <strong>
+              {{ (producto.precio * cantidadSeleccionada()) | guaranies }}
+            </strong>
+          </div>
+        </div>
+        <ion-button class="confirmar-detalle" expand="block" (click)="agregarDesdeDetalle()">
+          Agregar al pedido
+        </ion-button>
+      </div>
       }
     </ion-content>
   </ng-template>

@@ -1,40 +1,127 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title> Mi Pedido </ion-title>
+    <ion-title>Mi pedido</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <h2>Productos seleccionados</h2>
-  @if (pedidoService.items().length === 0){
-    <p>Todavía no agregaste productos a tu pedido.</p>
-  }
-  @else{
-    <ion-list>
-      @for (item of pedidoService.items(); track item.producto.id){
-        <ion-item>
-          <ion-label>
-            <h2>{{ item.producto.nombre }}</h2>
-            <p>Precio: {{ item.producto.precio | guaranies }}</p>
-            <p>Subtotal: {{ item.producto.precio * item.cantidad | guaranies }}</p>
-          </ion-label>
-          <ion-button fill="outline" (click)="pedidoService.quitarProductos(item.producto.id)">
-            -
-          </ion-button>
-          <ion-badge>{{ item.cantidad }}</ion-badge>
-          <ion-button fill="outline" (click)="pedidoService.agregarProducto(item.producto)">
-            +
-          </ion-button>
-        </ion-item>
-      }
-    </ion-list>
-    <p>Productos: {{ pedidoService.cantidadTotal()}}</p>
-    <h2>Total: {{pedidoService.total() | guaranies}}</h2>
+<ion-content>
 
-    <ion-button expand="block" (click)="confirmarPedido()">Confirmar Pedido</ion-button>
+  <main class="contenedor-pedido">
 
-    <ion-button expand="block" fill="outline" color="danger" (click)="pedidoService.vaciarPedido()">
-      Vaciar Pedido
-    </ion-button>
-  }
+    @if (pedidoService.items().length === 0) {
+
+      <div class="pedido-vacio">
+
+        <h2>Tu pedido está vacío</h2>
+
+        <p>
+          Explorá nuestro menú y agregá
+          tus productos favoritos.
+        </p>
+
+        <ion-button routerLink="/tabs/tab1">
+          Explorar menú
+        </ion-button>
+
+      </div>
+
+    } @else {
+
+      <h1>Tu selección</h1>
+
+      <p class="cantidad-productos">
+        {{ pedidoService.cantidadTotal() }} productos en tu pedido
+      </p>
+
+      <div class="lista-pedido">
+
+        @for (item of pedidoService.items(); track item.producto.id) {
+
+          <article class="producto-pedido">
+
+            <div class="informacion-producto">
+
+              <img
+                [src]="item.producto.imagen"
+                [alt]="item.producto.nombre">
+
+              <div class="datos-producto">
+
+                <h2>{{ item.producto.nombre }}</h2>
+
+                <p>
+                  {{ item.producto.precio | guaranies }} / unidad
+                </p>
+
+                <strong>
+                  {{ (item.producto.precio * item.cantidad) | guaranies }}
+                </strong>
+
+              </div>
+
+            </div>
+
+            <div class="controles-cantidad">
+
+              <ion-button
+                fill="outline"
+                [attr.aria-label]="'Quitar ' + item.producto.nombre"
+                (click)="pedidoService.quitarProductos(item.producto.id)">
+                -
+              </ion-button>
+
+              <strong>{{ item.cantidad }}</strong>
+
+              <ion-button
+                fill="outline"
+                [attr.aria-label]="'Agregar ' + item.producto.nombre"
+                (click)="pedidoService.agregarProducto(item.producto)">
+                +
+              </ion-button>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+      <section class="resumen-pedido">
+
+        <h2>Resumen del pedido</h2>
+
+        <div class="fila-resumen">
+          <span>Productos</span>
+          <strong>{{ pedidoService.cantidadTotal() }}</strong>
+        </div>
+
+        <div class="fila-resumen total-pedido">
+          <span>Total a pagar</span>
+          <strong>
+            {{ pedidoService.total() | guaranies }}
+          </strong>
+        </div>
+
+        <ion-button
+          class="boton-confirmar"
+          expand="block"
+          (click)="confirmarPedido()">
+          Confirmar pedido
+        </ion-button>
+
+        <ion-button
+          class="boton-vaciar"
+          expand="block"
+          fill="clear"
+          (click)="confirmarVaciado()">
+          Vaciar pedido
+        </ion-button>
+
+      </section>
+
+    }
+
+  </main>
+
 </ion-content>

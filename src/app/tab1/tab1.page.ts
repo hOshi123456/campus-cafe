@@ -1,16 +1,18 @@
 import { Component, OnInit, signal, computed } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner, IonSegment, IonSegmentButton, IonLabel, IonButton, ToastController, IonSearchbar, IonModal } from '@ionic/angular';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner, IonSegment, IonSegmentButton, IonLabel, IonButton, IonButtons, ToastController, IonSearchbar, IonModal } from '@ionic/angular';
 import { Menu } from '../services/menu';
 import { Producto } from '../models/producto';
 import { Pedido} from '../services/pedido';
 import { GuaraniesPipe } from '../pipes/guaranies-pipe';
 import { ProductoCardComponent } from '../components/producto-card/producto-card.component';
+import { addIcons } from 'ionicons';
+import { checkmarkCircleOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner, IonSegment, IonSegmentButton, IonLabel, IonButton, IonSearchbar, GuaraniesPipe,IonModal, ProductoCardComponent],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner, IonSegment, IonSegmentButton, IonLabel, IonButton, IonSearchbar, GuaraniesPipe,IonModal, ProductoCardComponent, IonButtons],
 })
 export class Tab1Page implements OnInit {
   productos = signal<Producto[]>([]);
@@ -70,7 +72,7 @@ export class Tab1Page implements OnInit {
     this.categoriaSeleccionada.set(String(valor??'Todas'));
   };
 
-  constructor(private menuService: Menu, private pedidoService: Pedido, private toastController: ToastController) {}
+  constructor(private menuService: Menu, private pedidoService: Pedido, private toastController: ToastController) {addIcons({checkmarkCircleOutline})}
   ngOnInit() {
     this.cargarProductos();
   }
@@ -96,10 +98,12 @@ export class Tab1Page implements OnInit {
     }
 
     const toast = await this.toastController.create({
-      message: cantidad + ' x ' + producto.nombre + ' agregado al pedido',
-      duration: 1500,
+      header:'Producto agregado',
+      message: cantidad + ' x ' + producto.nombre,
+      duration: 100,
       position: 'top',
-      color: 'success'
+      icon:'checkmark-circle-outline',
+      cssClass: 'toast-campus'
     });
     await toast.present();
   }

@@ -5,8 +5,11 @@
     <ion-card-content>
         <span class="categoria"> {{producto().categoria}}</span>
         <h2 class="nombre">{{producto().nombre}}</h2>
-        <p class="precio">{{producto().precio|guaranies}}</p>
-        <ion-button expand="block" (click)="agregar.emit(producto())">Agregar +</ion-button>
-        <ion-button expand="block" fill="clear" (click)="detalle.emit(producto())">Ver detalles</ion-button>
+        <div class="fila-precio">
+            <p class="precio">{{producto().precio|guaranies}}</p>
+            <ion-button class="boton-agregar" [attr.aria-label]="'Agregar '+ producto().nombre"
+                (click)="agregar.emit(producto())">+</ion-button>
+        </div>
+        <ion-button class="boton-detalle" expand="block" fill="clear" (click)="detalle.emit(producto())">Ver detalles</ion-button>
     </ion-card-content>
 </ion-card>

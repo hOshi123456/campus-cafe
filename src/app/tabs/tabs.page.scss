@@ -20,7 +20,7 @@ ion-tab-bar {
 
 ion-tab-button {
   --background: transparent;
-  --color: #92867d;
+  --color: #75685e;
   --color-selected: #6f4e37;
 
   border-radius: 16px;
@@ -44,9 +44,10 @@ ion-label {
 }
 
 ion-badge {
-  --background: #b64a3c;
+  --background: #a04439;
   --color: #ffffff;
 
   border-radius: 20px;
   font-size: 10px;
+  padding: 3px 5px;
 }
