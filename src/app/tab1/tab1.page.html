@@ -8,4 +8,25 @@
 <ion-content class="ion-padding"> 
   <h2>Menú</h2>
   <p>Elegí los productos que deseas ordenar</p>
+  @if(cargando()){
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando productos...</p>
+  }
+  @else if (error()){
+    <p>{{error()}}</p>
+  }
+  @else{
+    @for (producto of productos(); track producto.id){
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>{{producto.nombre}}</ion-card-title>
+          <ion-card-subtitle>{{producto.categoria}}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <p>{{producto.descripcion}}</p>
+          <h3>Gs. {{producto.precio}}</h3>
+        </ion-card-content>
+      </ion-card>
+    }
+  }
 </ion-content>
