@@ -1,5 +1,5 @@
-import { Component, OnInit, signal } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle, IonSpinner } from '@ionic/angular';
+import { Component, OnInit, signal, computed } from '@angular/core';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle, IonSpinner, IonSegment, IonSegmentButton, IonLabel } from '@ionic/angular';
 import { Menu } from '../services/menu';
 import { Producto } from '../models/producto';
 
@@ -7,12 +7,25 @@ import { Producto } from '../models/producto';
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle, IonSpinner],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle, IonSpinner, IonSegment, IonSegmentButton, IonLabel],
 })
 export class Tab1Page implements OnInit {
   productos = signal<Producto[]>([]);
   cargando = signal<boolean>(true);
   error=signal('');
+  categoriaSeleccionada = signal('Todas');
+  
+  productosFiltrados = computed(()=>{
+    if(this.categoriaSeleccionada()==='Todas'){
+      return this.productos();
+    }
+    return this.productos().filter(producto => producto.categoria === this.categoriaSeleccionada());
+  });
+
+  cambiarCategoria(valor: string|number|undefined){
+    this.categoriaSeleccionada.set(String(valor??'Todas'));
+  };
+
   constructor(private menuService: Menu) {}
   ngOnInit() {
     this.cargarProductos();

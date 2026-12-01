@@ -8,6 +8,23 @@
 <ion-content class="ion-padding"> 
   <h2>Menú</h2>
   <p>Elegí los productos que deseas ordenar</p>
+
+  <ion-segment [value]="categoriaSeleccionada()"
+  (ionChange)="cambiarCategoria($event.detail.value)">
+    <ion-segment-button value="Todas">
+      <ion-label>Todas</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="Bebidas">
+      <ion-label>Bebidas</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="Comidas">
+      <ion-label>Comidas</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="Postres">
+      <ion-label>Postres</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
   @if(cargando()){
     <ion-spinner name="crescent"></ion-spinner>
     <p>Cargando productos...</p>
@@ -16,7 +33,7 @@
     <p>{{error()}}</p>
   }
   @else{
-    @for (producto of productos(); track producto.id){
+    @for (producto of productosFiltrados(); track producto.id){
       <ion-card>
         <ion-card-header>
           <ion-card-title>{{producto.nombre}}</ion-card-title>
