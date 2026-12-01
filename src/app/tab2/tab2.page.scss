@@ -1,151 +1,270 @@
 .contenedor-pedido {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 20px 16px;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px 16px;
 }
 
 .contenedor-pedido h1 {
-  font-size: 26px;
-  font-weight: 700;
-  margin-bottom: 6px;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
 }
 
 .cantidad-productos {
-  color: #806f60;
-  font-size: 14px;
-  margin-bottom: 24px;
+    color: #806f60;
+    font-size: 14px;
+    margin-bottom: 24px;
 }
 
 .lista-pedido {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
 .producto-pedido {
-  background: #ffffff;
-  border-radius: 18px;
-  padding: 14px;
-  box-shadow: 0 3px 12px rgba(65, 42, 25, 0.06);
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 3px 12px rgba(65, 42, 25, 0.06);
 }
 
 .informacion-producto {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
 }
 
 .informacion-producto img {
-  width: 88px;
-  height: 88px;
-  object-fit: cover;
-  border-radius: 12px;
-  flex-shrink: 0;
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
 }
 
 .datos-producto {
-  min-width: 0;
+    min-width: 0;
 }
 
 .datos-producto h2 {
-  font-size: 17px;
-  font-weight: bold;
-  margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 0 0 6px;
 }
 
 .datos-producto p {
-  color: #806f60;
-  font-size: 13px;
-  margin: 6px 0;
+    color: #806f60;
+    font-size: 13px;
+    margin: 6px 0;
 }
 
 .datos-producto strong {
-  font-size: 17px;
-  color: #6f4e37;
+    font-size: 17px;
+    color: #6f4e37;
 }
 
 .controles-cantidad {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-  margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 10px;
 }
 
 .controles-cantidad ion-button {
-  width: 44px;
-  height: 44px;
-  margin: 0;
-  --border-radius: 10px;
-  --padding-start: 0;
-  --padding-end: 0;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    --border-radius: 10px;
+    --padding-start: 0;
+    --padding-end: 0;
 }
 
 .resumen-pedido {
-  background: #ffffff;
-  padding: 20px;
-  border-radius: 18px;
-  margin-top: 24px;
-  border: 1px solid #e9dfd1;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 18px;
+    margin-top: 24px;
+    border: 1px solid #e9dfd1;
 }
 
 .resumen-pedido h2 {
-  font-size: 20px;
-  font-weight: bold;
-  margin: 0 0 20px;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0 0 20px;
 }
 
 .fila-resumen {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 14px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 14px 0;
 }
 
 .total-pedido {
-  border-top: 1px solid #e9dfd1;
-  padding-top: 18px;
-  font-weight: bold;
+    border-top: 1px solid #e9dfd1;
+    padding-top: 18px;
+    font-weight: bold;
 }
 
 .total-pedido strong {
-  color: #6f4e37;
-  font-size: 23px;
+    color: #6f4e37;
+    font-size: 23px;
 }
 
 .boton-confirmar {
-  --border-radius: 12px;
-  --box-shadow: none;
-  min-height: 50px;
-  text-transform: none;
+    --border-radius: 12px;
+    --box-shadow: none;
+    min-height: 50px;
+    text-transform: none;
 }
 
 .boton-vaciar {
-  --color: #a04439;
-  min-height: 44px;
-  text-transform: none;
+    --color: #a04439;
+    min-height: 44px;
+    text-transform: none;
 }
 
 .pedido-vacio {
-  text-align: center;
-  background: #ffffff;
-  border-radius: 20px;
-  padding: 40px 20px;
-  margin-top: 30px;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 40px 20px;
+    margin-top: 30px;
 }
 
 .pedido-vacio h2 {
-  font-weight: 700;
+    font-weight: 700;
 }
 
 .pedido-vacio p {
-  color: #806f60;
-  line-height: 1.6;
+    color: #806f60;
+    line-height: 1.6;
 }
 
 .pedido-vacio ion-button {
-  --border-radius: 12px;
-  text-transform: none;
-  min-height: 44px;
+    --border-radius: 12px;
+    text-transform: none;
+    min-height: 44px;
+}
+
+.formulario-compra {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.formulario-compra form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.texto-secundario {
+    color: #806f60;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+ion-input,
+ion-select,
+ion-textarea {
+    --border-radius: 12px;
+    --border-color: #d7cabb;
+    --highlight-color-focused: #6f4e37;
+    --padding-start: 14px;
+    --padding-end: 14px;
+}
+
+.error-campo {
+    color: #a04439;
+    font-size: 13px;
+    margin: 0;
+}
+
+.total-compra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid #e9dfd1;
+    padding-top: 18px;
+    margin: 18px 0;
+    font-weight: 600;
+}
+
+.total-compra strong {
+    color: #6f4e37;
+    font-size: 23px;
+}
+
+.datos-confirmacion,
+.detalle-compra {
+    background: #f7f1e8;
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+}
+
+.datos-confirmacion p,
+.comprobante-datos p {
+    color: #806f60;
+    font-size: 13px;
+    margin: 16px 0 5px;
+}
+
+.confirmacion-exitosa {
+    text-align: center;
+    padding: 24px 10px;
+}
+
+.confirmacion-exitosa h1 {
+    color: #345c48;
+    font-size: 25px;
+}
+
+.confirmacion-exitosa p {
+    color: #806f60;
+}
+
+.simbolo-confirmacion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #e0ede4;
+    color: #345c48;
+    font-size: 36px;
+}
+
+.comprobante-datos {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 18px;
+    border: 1px solid #e9dfd1;
+    margin-bottom: 20px;
+}
+
+.comprobante-datos h2 {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.numero-pedido {
+    color: #6f4e37;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.comprobante-datos hr {
+    background: #e9dfd1;
+    margin: 20px 0;
+}
+
+.fila-resumen strong {
+    flex-shrink: 0;
 }

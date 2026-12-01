@@ -10,115 +10,333 @@
 
     @if (pedidoService.items().length === 0) {
 
-      <div class="pedido-vacio">
+  @if (ordenesService.ultimaOrden(); as orden) {
 
-        <h2>Tu pedido está vacío</h2>
+    <section class="comprobante">
 
-        <p>
-          Explorá nuestro menú y agregá
-          tus productos favoritos.
-        </p>
-
-        <ion-button routerLink="/tabs/tab1">
-          Explorar menú
-        </ion-button>
-
+      <div class="confirmacion-exitosa">
+        <span class="simbolo-confirmacion">✓</span>
+        <h1>¡Pedido confirmado!</h1>
+        <p>Gracias por elegir Campus Café.</p>
       </div>
 
-    } @else {
+      <div class="comprobante-datos">
 
-      <h1>Tu selección</h1>
+        <h2>Comprobante de pedido</h2>
 
-      <p class="cantidad-productos">
-        {{ pedidoService.cantidadTotal() }} productos en tu pedido
-      </p>
+        <p>Número de pedido</p>
+        <strong class="numero-pedido">{{ orden.id }}</strong>
 
-      <div class="lista-pedido">
+        <p>Fecha y hora</p>
+        <strong>
+          {{ orden.fecha | date:'dd/MM/yyyy HH:mm' }}
+        </strong>
 
-        @for (item of pedidoService.items(); track item.producto.id) {
+        <p>Cliente</p>
+        <strong>{{ orden.cliente }}</strong>
 
-          <article class="producto-pedido">
+        <p>Sucursal de retiro</p>
+        <strong>{{ orden.sucursal.nombre }}</strong>
 
-            <div class="informacion-producto">
+        <p>Dirección</p>
+        <strong>{{ orden.sucursal.direccion }}</strong>
 
-              <img
-                [src]="item.producto.imagen"
-                [alt]="item.producto.nombre">
+        @if (orden.observaciones) {
+          <p>Observaciones</p>
+          <strong>{{ orden.observaciones }}</strong>
+        }
 
-              <div class="datos-producto">
+        <hr>
 
-                <h2>{{ item.producto.nombre }}</h2>
+        @for (item of orden.items; track item.producto.id) {
 
-                <p>
-                  {{ item.producto.precio | guaranies }} / unidad
-                </p>
+          <div class="fila-resumen">
+            <span>
+              {{ item.producto.nombre }} × {{ item.cantidad }}
+            </span>
 
-                <strong>
-                  {{ (item.producto.precio * item.cantidad) | guaranies }}
-                </strong>
-
-              </div>
-
-            </div>
-
-            <div class="controles-cantidad">
-
-              <ion-button
-                fill="outline"
-                [attr.aria-label]="'Quitar ' + item.producto.nombre"
-                (click)="pedidoService.quitarProductos(item.producto.id)">
-                -
-              </ion-button>
-
-              <strong>{{ item.cantidad }}</strong>
-
-              <ion-button
-                fill="outline"
-                [attr.aria-label]="'Agregar ' + item.producto.nombre"
-                (click)="pedidoService.agregarProducto(item.producto)">
-                +
-              </ion-button>
-
-            </div>
-
-          </article>
+            <strong>
+              {{ (item.producto.precio * item.cantidad) | guaranies }}
+            </strong>
+          </div>
 
         }
 
-      </div>
-
-      <section class="resumen-pedido">
-
-        <h2>Resumen del pedido</h2>
-
-        <div class="fila-resumen">
-          <span>Productos</span>
-          <strong>{{ pedidoService.cantidadTotal() }}</strong>
+        <div class="total-compra">
+          <span>Total</span>
+          <strong>{{ orden.total | guaranies }}</strong>
         </div>
 
-        <div class="fila-resumen total-pedido">
+        <p class="texto-secundario">
+          Comprobante de una compra simulada.
+        </p>
+
+      </div>
+
+      <ion-button
+        class="boton-confirmar"
+        expand="block"
+        routerLink="/tabs/tab1"
+        (click)="ordenesService.limpiarComprobante()">
+        Realizar otro pedido
+      </ion-button>
+
+    </section>
+
+  } @else {
+
+    <div class="pedido-vacio">
+
+      <h2>Tu pedido está vacío</h2>
+
+      <p>Explorá nuestro menú y agregá tus productos favoritos.</p>
+
+      <ion-button routerLink="/tabs/tab1">
+        Explorar menú
+      </ion-button>
+
+    </div>
+
+  }
+
+} @else if (formularioAbierto()) {
+
+    <section class="formulario-compra">
+
+      @if (!revisandoPedido()) {
+
+      <h1>Finalizar pedido</h1>
+
+      <p class="texto-secundario">
+        Completá tus datos para retirar tu pedido.
+      </p>
+
+      <form [formGroup]="formulario" (ngSubmit)="revisarPedido()">
+
+        <ion-input label="Nombre del cliente *" labelPlacement="stacked" fill="outline" placeholder="Nombre y apellido"
+          formControlName="nombre" [maxlength]="60">
+        </ion-input>
+
+        @if (
+        formulario.controls.nombre.touched &&
+        formulario.controls.nombre.invalid
+        ) {
+        <p class="error-campo">
+          Ingresá un nombre de entre 3 y 60 caracteres.
+        </p>
+        }
+
+        @if (cargandoSucursales()) {
+
+        <ion-spinner name="crescent"></ion-spinner>
+
+        } @else if (errorSucursales()) {
+
+        <p class="error-campo">
+          {{ errorSucursales() }}
+        </p>
+
+        <ion-button type="button" fill="outline" (click)="cargarSucursales()">
+          Reintentar
+        </ion-button>
+
+        } @else {
+
+        <ion-select label="Sucursal de retiro *" label-placement="stacked" fill="outline"
+          placeholder="Seleccionar sucursal" formControlName="sucursal">
+
+          @for (sucursal of sucursales(); track sucursal.id) {
+
+          <ion-select-option [value]="sucursal.id">
+            {{ sucursal.nombre }}
+          </ion-select-option>
+
+          }
+
+        </ion-select>
+
+        @if (
+        formulario.controls.sucursal.touched &&
+        formulario.controls.sucursal.invalid
+        ) {
+        <p class="error-campo">
+          Debés seleccionar una sucursal.
+        </p>
+        }
+
+        }
+
+        <ion-textarea label="Observaciones" labelPlacement="stacked" fill="outline" placeholder="Ej.: Café sin azúcar"
+          formControlName="observaciones" [maxlength]="150" [counter]="true" [rows]="3">
+        </ion-textarea>
+
+        <div class="total-compra">
           <span>Total a pagar</span>
           <strong>
             {{ pedidoService.total() | guaranies }}
           </strong>
         </div>
 
-        <ion-button
-          class="boton-confirmar"
-          expand="block"
-          (click)="confirmarPedido()">
-          Confirmar pedido
+        @if (errorFormulario()) {
+        <p class="error-campo">
+          {{ errorFormulario() }}
+        </p>
+        }
+
+        <ion-button class="boton-confirmar" expand="block" type="submit"
+          [disabled]="cargandoSucursales() || sucursales().length === 0">
+          Revisar pedido
         </ion-button>
 
-        <ion-button
-          class="boton-vaciar"
-          expand="block"
-          fill="clear"
-          (click)="confirmarVaciado()">
-          Vaciar pedido
+        <ion-button expand="block" fill="clear" type="button" (click)="cerrarFormulario()">
+          Volver al carrito
         </ion-button>
 
-      </section>
+      </form>
+
+      } @else {
+
+      <h1>Revisá tu pedido</h1>
+
+      <div class="datos-confirmacion">
+
+        <p>Cliente</p>
+        <strong>
+          {{ formulario.controls.nombre.value }}
+        </strong>
+
+        <p>Sucursal de retiro</p>
+        <strong>
+          {{ obtenerSucursalSeleccionada()?.nombre }}
+        </strong>
+
+        @if (formulario.controls.observaciones.value) {
+        <p>Observaciones</p>
+        <strong>
+          {{ formulario.controls.observaciones.value }}
+        </strong>
+        }
+
+      </div>
+
+      <div class="detalle-compra">
+
+        @for (item of pedidoService.items(); track item.producto.id) {
+
+        <div class="fila-resumen">
+
+          <span>
+            {{ item.producto.nombre }} × {{ item.cantidad }}
+          </span>
+
+          <strong>
+            {{ (item.producto.precio * item.cantidad) | guaranies }}
+          </strong>
+
+        </div>
+
+        }
+
+        <div class="total-compra">
+          <span>Total a pagar</span>
+          <strong>{{ pedidoService.total() | guaranies }}</strong>
+        </div>
+
+      </div>
+
+      <ion-button class="boton-confirmar" expand="block" (click)="confirmarPedido()">
+        Confirmar pedido
+      </ion-button>
+
+      <ion-button expand="block" fill="clear" (click)="revisandoPedido.set(false)">
+        Volver y editar
+      </ion-button>
+
+      }
+
+    </section>
+
+    } @else {
+
+    <h1>Tu selección</h1>
+
+    <p class="cantidad-productos">
+      {{ pedidoService.cantidadTotal() }} productos en tu pedido
+    </p>
+
+    <div class="lista-pedido">
+
+      @for (item of pedidoService.items(); track item.producto.id) {
+
+      <article class="producto-pedido">
+
+        <div class="informacion-producto">
+
+          <img [src]="item.producto.imagen" [alt]="item.producto.nombre">
+
+          <div class="datos-producto">
+
+            <h2>{{ item.producto.nombre }}</h2>
+
+            <p>
+              {{ item.producto.precio | guaranies }} / unidad
+            </p>
+
+            <strong>
+              {{ (item.producto.precio * item.cantidad) | guaranies }}
+            </strong>
+
+          </div>
+
+        </div>
+
+        <div class="controles-cantidad">
+
+          <ion-button fill="outline" [attr.aria-label]="'Quitar ' + item.producto.nombre"
+            (click)="pedidoService.quitarProductos(item.producto.id)">
+            -
+          </ion-button>
+
+          <strong>{{ item.cantidad }}</strong>
+
+          <ion-button fill="outline" [attr.aria-label]="'Agregar ' + item.producto.nombre"
+            (click)="pedidoService.agregarProducto(item.producto)">
+            +
+          </ion-button>
+
+        </div>
+
+      </article>
+
+      }
+
+    </div>
+
+    <section class="resumen-pedido">
+
+      <h2>Resumen del pedido</h2>
+
+      <div class="fila-resumen">
+        <span>Productos</span>
+        <strong>{{ pedidoService.cantidadTotal() }}</strong>
+      </div>
+
+      <div class="fila-resumen total-pedido">
+        <span>Total a pagar</span>
+        <strong>
+          {{ pedidoService.total() | guaranies }}
+        </strong>
+      </div>
+
+      <ion-button class="boton-confirmar" expand="block" (click)="abrirFormulario()">
+        Continuar pedido
+      </ion-button>
+
+      <ion-button class="boton-vaciar" expand="block" fill="clear" (click)="confirmarVaciado()">
+        Vaciar pedido
+      </ion-button>
+
+    </section>
 
     }
 
