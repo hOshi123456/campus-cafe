@@ -1,15 +1,16 @@
 import { Component, OnInit, signal, computed } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle, IonSpinner, IonSegment, IonSegmentButton, IonLabel, IonButton, ToastController, IonSearchbar } from '@ionic/angular';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner, IonSegment, IonSegmentButton, IonLabel, IonButton, ToastController, IonSearchbar, IonModal } from '@ionic/angular';
 import { Menu } from '../services/menu';
 import { Producto } from '../models/producto';
 import { Pedido} from '../services/pedido';
 import { GuaraniesPipe } from '../pipes/guaranies-pipe';
+import { ProductoCardComponent } from '../components/producto-card/producto-card.component';
 
 @Component({
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle, IonSpinner, IonSegment, IonSegmentButton, IonLabel, IonButton, IonSearchbar, GuaraniesPipe],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonSpinner, IonSegment, IonSegmentButton, IonLabel, IonButton, IonSearchbar, GuaraniesPipe,IonModal, ProductoCardComponent],
 })
 export class Tab1Page implements OnInit {
   productos = signal<Producto[]>([]);
@@ -17,7 +18,37 @@ export class Tab1Page implements OnInit {
   error=signal('');
   categoriaSeleccionada = signal('Todas');
   busqueda = signal('');
-  
+  productoSeleccionado = signal<Producto|null>(null);
+  detalleAbierto = signal(false);
+  cantidadSeleccionada = signal(1); 
+
+  abrirDetalle(producto: Producto){
+    this.productoSeleccionado.set(producto);
+    this.cantidadSeleccionada.set(1);
+    this.detalleAbierto.set(true);
+  }
+
+  cerrarDetalle(){
+    this.detalleAbierto.set(false);
+  }
+
+  limpiarDetalle(){
+    this.detalleAbierto.set(false);
+    this.productoSeleccionado.set(null);
+  }
+
+  aumentarCantidad(){
+    if(this.cantidadSeleccionada()<20){
+      this.cantidadSeleccionada.update(cantidad=>cantidad+1);
+    }
+  }
+
+  disminuirCantidad(){
+    if(this.cantidadSeleccionada()> 1){
+      this.cantidadSeleccionada.update(cantidad=>cantidad-1);
+    }
+  }
+
   productosFiltrados = computed(()=>{
     const categoria = this.categoriaSeleccionada();
     const texto = this.busqueda().toLowerCase().trim();
@@ -58,15 +89,26 @@ export class Tab1Page implements OnInit {
       }
     });
   }
-  async agregarAlPedido(producto: Producto){
-    this.pedidoService.agregarProducto(producto);
+  async agregarAlPedido(producto: Producto, cantidad: number=1){
+
+    for (let i=0; i<cantidad;i++){
+      this.pedidoService.agregarProducto(producto);
+    }
 
     const toast = await this.toastController.create({
-      message: producto.nombre + ' agregado al pedido',
+      message: cantidad + ' x ' + producto.nombre + ' agregado al pedido',
       duration: 1500,
       position: 'top',
       color: 'success'
     });
     await toast.present();
+  }
+  agregarDesdeDetalle(){
+    const producto = this.productoSeleccionado();
+
+    if(producto && this.detalleAbierto()){
+      this.cerrarDetalle();
+      this.agregarAlPedido(producto, this.cantidadSeleccionada());
+    }
   }
 }

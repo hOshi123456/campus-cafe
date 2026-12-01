@@ -1,0 +1,12 @@
+<ion-card class="producto-card">
+    <div class="imagen-producto">
+        <img [src]="producto().imagen" [alt]="producto().nombre" loading="lazy">
+    </div>
+    <ion-card-content>
+        <span class="categoria"> {{producto().categoria}}</span>
+        <h2 class="nombre">{{producto().nombre}}</h2>
+        <p class="precio">{{producto().precio|guaranies}}</p>
+        <ion-button expand="block" (click)="agregar.emit(producto())">Agregar +</ion-button>
+        <ion-button expand="block" fill="clear" (click)="detalle.emit(producto())">Ver detalles</ion-button>
+    </ion-card-content>
+</ion-card>
