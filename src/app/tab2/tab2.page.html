@@ -15,8 +15,8 @@
         <ion-item>
           <ion-label>
             <h2>{{ item.producto.nombre }}</h2>
-            <p>Precio: Gs. {{ item.producto.precio }}</p>
-            <p>Subtotal: Gs. {{ item.producto.precio * item.cantidad }}</p>
+            <p>Precio: {{ item.producto.precio | guaranies }}</p>
+            <p>Subtotal: {{ item.producto.precio * item.cantidad | guaranies }}</p>
           </ion-label>
           <ion-button fill="outline" (click)="pedidoService.quitarProductos(item.producto.id)">
             -
@@ -29,11 +29,11 @@
       }
     </ion-list>
     <p>Productos: {{ pedidoService.cantidadTotal()}}</p>
-    <h2>Total: Gs. {{ pedidoService.total() }}</h2>
+    <h2>Total: {{pedidoService.total() | guaranies}}</h2>
 
     <ion-button expand="block" (click)="confirmarPedido()">Confirmar Pedido</ion-button>
 
-    <ion-button expand="block" color="danger" (click)="pedidoService.vaciarPedido()">
+    <ion-button expand="block" fill="outline" color="danger" (click)="pedidoService.vaciarPedido()">
       Vaciar Pedido
     </ion-button>
   }
