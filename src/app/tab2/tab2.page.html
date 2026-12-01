@@ -6,5 +6,33 @@
 
 <ion-content class="ion-padding">
   <h2>Productos seleccionados</h2>
-  <p>Todavía no agregaste productos a tu pedido.</p>
+  @if (pedidoService.items().length === 0){
+    <p>Todavía no agregaste productos a tu pedido.</p>
+  }
+  @else{
+    <ion-list>
+      @for (item of pedidoService.items(); track item.producto.id){
+        <ion-item>
+          <ion-label>
+            <h2>{{ item.producto.nombre }}</h2>
+            <p>Precio: Gs. {{ item.producto.precio }}</p>
+            <p>Subtotal: Gs. {{ item.producto.precio * item.cantidad }}</p>
+          </ion-label>
+          <ion-button fill="outline" (click)="pedidoService.quitarProductos(item.producto.id)">
+            -
+          </ion-button>
+          <ion-badge>{{ item.cantidad }}</ion-badge>
+          <ion-button fill="outline" (click)="pedidoService.agregarProducto(item.producto)">
+            +
+          </ion-button>
+        </ion-item>
+      }
+    </ion-list>
+    <p>Productos: {{ pedidoService.cantidadTotal()}}</p>
+    <h2>Total: Gs. {{ pedidoService.total() }}</h2>
+
+    <ion-button expand="block" color="danger" (click)="pedidoService.vaciarPedido()">
+      Vaciar Pedido
+    </ion-button>
+  }
 </ion-content>

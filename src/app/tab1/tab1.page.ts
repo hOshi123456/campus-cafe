@@ -1,13 +1,14 @@
 import { Component, OnInit, signal, computed } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle, IonSpinner, IonSegment, IonSegmentButton, IonLabel } from '@ionic/angular';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle, IonSpinner, IonSegment, IonSegmentButton, IonLabel, IonButton } from '@ionic/angular';
 import { Menu } from '../services/menu';
 import { Producto } from '../models/producto';
+import { Pedido} from '../services/pedido';
 
 @Component({
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle, IonSpinner, IonSegment, IonSegmentButton, IonLabel],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle, IonSpinner, IonSegment, IonSegmentButton, IonLabel, IonButton],
 })
 export class Tab1Page implements OnInit {
   productos = signal<Producto[]>([]);
@@ -26,7 +27,7 @@ export class Tab1Page implements OnInit {
     this.categoriaSeleccionada.set(String(valor??'Todas'));
   };
 
-  constructor(private menuService: Menu) {}
+  constructor(private menuService: Menu, private pedidoService: Pedido) {}
   ngOnInit() {
     this.cargarProductos();
   }
@@ -44,5 +45,8 @@ export class Tab1Page implements OnInit {
         this.cargando.set(false);
       }
     });
+  }
+  agregarAlPedido(producto: Producto){
+    this.pedidoService.agregarProducto(producto);
   }
 }
